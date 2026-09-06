@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: attendance-system
+
+  # ========== 数据源配置（连接MySQL） ==========
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/attendance_system?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf-8&allowPublicKeyRetrieval=true
+    username: root
+    password: root   # ⚠️ 改成你自己的MySQL密码
+
+# ========== MyBatis配置 ==========
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# ========== DeepSeek API配置 ==========
+deepseek:
+  api:
+    key: AJCEV2ZUJNKUPBB1   # ⚠️ 替换成你的真实API Key
+    url: https://api.deepseek.com/v1/chat/completions
+    model: deepseek-chat

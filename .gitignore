@@ -1,0 +1,19 @@
+# 后端忽略
+**/target/
+**/.mvn/
+**/mvnw
+**/mvnw.cmd
+
+# 前端忽略（最重要！）
+**/node_modules/
+**/dist/
+
+# IDE配置忽略
+**/.vscode/
+**/.idea/
+*.iml
+
+# 敏感配置（绝对不要上传！）
+**/application-dev.yml
+**/application-prod.yml
+**/application.yml   # 如果你直接把Key写在里面，建议改个名字
