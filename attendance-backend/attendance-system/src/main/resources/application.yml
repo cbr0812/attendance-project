@@ -9,14 +9,30 @@ spring:
     username: root
     password: root   # ⚠️ 改成你自己的MySQL密码
 
-# ========== MyBatis配置 ==========
-mybatis:
+# ========== MyBatis-Plus配置 ==========
+mybatis-plus:
   configuration:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+
+# ========== JWT配置 ==========
+jwt:
+  secret: attendance-system-secret-key-2026-please-change-in-prod
+  expire-hours: 24
+
+# ========== 百度人脸识别配置 ==========
+baidu:
+  face:
+    api-key: hc9Eda609RaWFOswhxhYjWtY      # 百度云 API Key
+    secret-key: o2thcyjSlFRST5JFX4DV73ir2Q7Jy1cE # 百度云 Secret Key
+    threshold: 80.0                     # 人脸比对相似度阈值
 
 # ========== DeepSeek API配置 ==========
 deepseek:
   api:
-    key: AJCEV2ZUJNKUPBB1   # ⚠️ 替换成你的真实API Key
+    key: sk-584295735b934392a3889280e655327f   # ⚠️ 替换成你的真实API Key
     url: https://api.deepseek.com/v1/chat/completions
     model: deepseek-chat

@@ -1,35 +1,92 @@
 @import './base.css';
 
+/* ========== 主题主色：青绿 #22b8c6（覆盖 Element Plus 默认蓝） ========== */
+:root {
+  --el-color-primary: #22b8c6;
+  --el-color-primary-light-3: #54c9d3;
+  --el-color-primary-light-5: #82dbe2;
+  --el-color-primary-light-7: #afe9ee;
+  --el-color-primary-light-8: #c7f0f3;
+  --el-color-primary-light-9: #e0f7f9;
+  --el-color-primary-dark-2: #1597a3;
+}
+
+/* ========== 全局基础（覆盖 Vite 模板默认的限宽/居中，适配全屏后台） ========== */
+html,
+body,
 #app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  font-weight: normal;
+  height: 100%;
+  margin: 0;
+  padding: 0;
 }
 
-a,
-.green {
-  text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
+#app {
+  max-width: none;
 }
 
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
-  }
+body {
+  background: #f0f5f6;
+  color: #303133;
+  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
-@media (min-width: 1024px) {
-  body {
-    display: flex;
-    place-items: center;
-  }
+/* ========== Element Plus 统一美化 ========== */
+.el-card {
+  border-radius: 10px;
+  border: 1px solid #eef1f2;
+  box-shadow: 0 2px 12px 0 rgba(20, 90, 96, 0.05);
+  transition: box-shadow 0.2s;
+}
 
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
-  }
+.el-card:hover {
+  box-shadow: 0 4px 16px 0 rgba(20, 90, 96, 0.1);
+}
+
+.el-card__header {
+  font-weight: 600;
+  border-bottom: 1px solid #eef2f3;
+  padding: 14px 20px;
+  color: #2c3e50;
+}
+
+.el-card__body {
+  padding: 20px;
+}
+
+.el-button {
+  border-radius: 6px;
+}
+
+.el-button--primary {
+  background: linear-gradient(135deg, #22b8c6, #1597a3);
+  border: none;
+}
+
+.el-button--primary:hover {
+  background: linear-gradient(135deg, #33c8d5, #22b8c6);
+}
+
+.el-table th.el-table__cell {
+  background: #f5f9fa;
+  color: #5b6b70;
+  font-weight: 600;
+}
+
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background: #fafcfc;
+}
+
+.el-dialog {
+  border-radius: 10px;
+}
+
+.el-dialog__header {
+  border-bottom: 1px solid #eef2f3;
+  font-weight: 600;
+}
+
+.el-pagination {
+  justify-content: flex-end;
 }

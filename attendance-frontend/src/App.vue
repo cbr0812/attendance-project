@@ -1,16 +1,21 @@
 <template>
-  <div style="padding: 50px;">
-    <h1>考勤管理系统</h1>
-    <el-button type="primary">测试 Element Plus</el-button>
-    <el-button type="success">成功</el-button>
-    <el-button type="warning">警告</el-button>
-  </div>
+  <router-view />
 </template>
 
-<script setup lang="ts">
-// 无需额外逻辑
-</script>
+<script setup>
+import { onMounted } from 'vue'
+import { useAuthStore } from './stores/auth'
 
-<style scoped>
-/* 空样式即可 */
-</style>
+const auth = useAuthStore()
+
+// 页面加载时刷新当前用户权限，避免权限变更后仍使用本地缓存的旧权限
+onMounted(async () => {
+  if (auth.isLoggedIn) {
+    try {
+      await auth.refresh()
+    } catch {
+      // token 失效或网络异常时忽略，后续请求会按 401 处理
+    }
+  }
+})
+</script>
